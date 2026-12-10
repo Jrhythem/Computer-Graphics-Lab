@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "p:/computer graphics lab/Lab 2",
-      "program": "p:/computer graphics lab/Lab 2/build/Debug/outDebug",
+      "cwd": "p:/computer graphics lab/Computer-Graphics-Lab1",
+      "program": "p:/computer graphics lab/Computer-Graphics-Lab1/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [

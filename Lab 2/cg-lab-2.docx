@@ -1,0 +1,62 @@
+Experiment 01: DDA Line Drawing Algorithm
+
+Objectives:
+
+1 To implement the Digital Differential Analyzer (DDA) algorithm for drawing a straight line between two given endpoints.
+
+Theory
+The Digital Differential Analyzer (DDA) is a scan-conversion line drawing algorithm used in computer graphics. It generates intermediate points between two endpoints by calculating incremental changes in the X and Y coordinates.
+
+Mathematical Formulation
+
+Given two endpoints:
+
+- Starting point: (x₁, y₁)
+- Ending point: (x₂, y₂)
+
+Calculate:
+
+\[
+dx = x_2-x_1
+\]
+
+\[
+dy = y_2-y_1
+\]
+
+Number of steps:
+
+\[
+steps = \max(|dx|,|dy|)
+\]
+
+Coordinate increments:
+
+\[
+x_{inc} = \frac{dx}{steps}
+\]
+
+\[
+y_{inc} = \frac{dy}{steps}
+\]
+
+The coordinates are incremented in each iteration, and pixels are plotted using the `putpixel()` function.
+
+## Algorithm
+
+1. Start the program.
+2. Initialize the graphics driver and graphics mode.
+3. Read the starting and ending coordinates.
+4. Calculate `dx` and `dy`.
+5. Determine the number of steps.
+6. Calculate X and Y increments.
+7. Initialize the coordinates with the starting point.
+8. Increment X and Y in each iteration.
+9. Plot the calculated pixels using `putpixel()`.
+10. Display the line and its endpoint labels.
+11. Close the graphics mode.
+12. Stop the program.
+
+ Result and Conclusion
+
+The DDA line drawing algorithm was successfully implemented to generate a straight line between two user-defined points.S

@@ -1,0 +1,21 @@
+Lab Report: Bresenham's Line Drawing Algorithm
+
+Objective
+- To understand Bresenham's Line Drawing Algorithm.
+- To draw a straight line between two points using computer graphics.
+
+
+Theory
+Bresenham's Line Drawing Algorithm is a line-drawing technique used in computer graphics to draw straight lines on a screen.
+
+It works by selecting the nearest pixels to form a straight line between two given points. It uses simple integer calculations and a decision parameter to determine which pixel should be drawn next.
+
+
+
+- If P is less than 0, the next pixel is selected horizontally.
+- If P is greater than or equal to 0, the next pixel is selected diagonally.
+
+This algorithm is fast and efficient because it does not require floating-point calculations.
+
+Conclusion
+We successfully studied and implemented Bresenham's Line Drawing Algorithm using C graphics. We learned how to draw a straight line between two points by selecting appropriate pixels using a decision parameter.
