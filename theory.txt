@@ -1,0 +1,13 @@
+Lab 1 : Basic of Computer graphics in c++
+
+Theory :
+
+Computer Graphics is the study that deals with creating, displaying, editing, and , drawings, and animations using coding.
+
+Objectives :
+1 To understand basic about computer graphics.
+2 To create simple drawing using c++
+3 To understand about how we can create animation using c++.
+
+Conclusion :
+In this lab we understand how we can create simple shapes as cirlce rectangle.We also made an house using c++ language,overall the lab made sure we understand the basic of computer graphics.
