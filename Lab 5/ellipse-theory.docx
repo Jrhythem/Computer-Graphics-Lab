@@ -1,0 +1,112 @@
+Ellipse Generation Algorithm
+Below is a complete, corrected lab-report version of your Experiment 4, following the algorithm and format you provided.
+1. Aim
+To implement the Midpoint Ellipse Generation Algorithm in C language to generate the pixel activation list and draw an ellipse with a given center \((x_c,y_c)\), horizontal radius \(r_x\), and vertical radius \(r_y\).
+2. Theory
+An ellipse is a closed curve in which the sum of the distances from any point on the curve to two fixed points, called foci, is constant. It is one of the fundamental geometric shapes used in computer graphics.
+
+The Midpoint Ellipse Generation Algorithm is a raster-based algorithm used to draw an ellipse on a computer screen by selecting appropriate pixels that approximate the actual elliptical shape. It is an efficient algorithm because it uses incremental calculations and decision parameters instead of repeatedly evaluating complex mathematical equations.
+
+The algorithm determines the next pixel position by evaluating a decision parameter at the midpoint between two candidate pixels. Depending on the value of this parameter, the algorithm selects the pixel that lies closest to the actual elliptical boundary.
+
+The general equation of an ellipse centered at the origin is:
+\[
+\frac{x^2}{r_x^2}+\frac{y^2}{r_y^2}=1
+\]
+
+Where:
+- \(r_x\) = Horizontal radius of the ellipse.
+- \(r_y\) = Vertical radius of the ellipse.
+- \(x,y\) = Coordinates of a point on the ellipse.
+Symmetry Property
+
+An ellipse has four-way symmetry about its horizontal and vertical axes. Therefore, instead of calculating every point around the complete ellipse, the algorithm calculates points in one quadrant and obtains the corresponding points in the remaining three quadrants using symmetry.
+
+For every calculated point \((x,y)\), the four symmetric points are:
+\[
+(x_c+x,y_c+y)
+\]
+
+\[
+(x_c-x,y_c+y)
+\]
+
+\[
+(x_c+x,y_c-y)
+\]
+
+\[
+(x_c-x,y_c-y)
+\]
+
+This reduces the number of calculations required to generate the complete ellipse.
+
+Two Regions of Ellipse
+
+The ellipse is divided into two regions based on the slope of its curve.
+
+Region 1:
+
+In Region 1, the magnitude of the slope is less than or equal to 1. The algorithm increments the x-coordinate at every step and decides whether the y-coordinate should remain unchanged or decrease.
+
+The initial point is:
+\[
+(x_0,y_0)=(0,r_y)
+\]
+
+The initial decision parameter is:
+\[
+p_1=r_y^2-r_x^2r_y+\frac{r_x^2}{4}
+\]
+
+If \(p_1<0\), the next pixel is selected horizontally:
+\[
+(x_{i+1},y_i)
+\]
+
+Otherwise, the next pixel is selected diagonally:
+\[
+(x_{i+1},y_i-1)
+\]
+
+The process continues until the boundary between Region 1 and Region 2 is reached.
+
+Region 2:
+
+In Region 2, the magnitude of the slope is greater than 1. In this region, the y-coordinate is decreased at every step, and the algorithm decides whether the x-coordinate should remain unchanged or increase.
+
+The initial decision parameter is calculated using the last point obtained from Region 1:
+\[
+p_2=r_y^2(x_0+\frac12)^2+
+r_x^2(y_0-1)^2-r_x^2r_y^2
+\]
+
+If \(p_2>0\), the next pixel is selected vertically:
+\[
+(x_i,y_i-1)
+\]
+
+Otherwise, the next pixel is selected diagonally:
+\[
+(x_i+1,y_i-1)
+\]
+
+The process continues until \(y=0\).
+
+Thus, by combining both regions and applying four-way symmetry, the complete ellipse is generated efficiently.
+3. Algorithm
+1. Start the program.
+2. Initialize the graphics driver and graphics mode.
+3. Input the center coordinates \((x_c,y_c)\) of the ellipse.
+4. Input the horizontal radius \(r_x\) and vertical radius \(r_y\).
+5. Initialize the first point as \(x=0\) and \(y=r_y\).
+6. Calculate the initial decision parameter \(p_1\) for Region 1.
+7. Check the decision parameter and select the next pixel.
+8. Continue Region 1 until the condition \(2r_y^2x \leq 2r_x^2y\) is no longer satisfied.
+9. Calculate the initial decision parameter \(p_2\) for Region 2 using the last point of Region 1.
+10. Check the decision parameter and select the next pixel.
+11. Continue Region 2 until \(y=0\).
+12. Generate the other three symmetric points for every calculated pixel.
+13. Translate the coordinates according to the given center \((x_c,y_c)\).
+14. Plot all the calculated pixels using the putpixel() function.
+15. Stop the program.
