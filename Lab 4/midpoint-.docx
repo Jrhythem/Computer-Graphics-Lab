@@ -1,0 +1,49 @@
+Midpoint Circle Generation Algorithm (Bresenham's Circle Algorithm)
+The Midpoint Circle Generation Algorithm is an important circle-drawing algorithm used in computer graphics to draw a circle on a raster display device. It is also known as Bresenham's Circle Algorithm. It determines the positions of pixels that are required to represent a circle as accurately as possible on a computer screen.
+
+A circle is a set of points that are at an equal distance (radius) from a fixed point called the centre. The mathematical equation of a circle with centre at the origin is:
+\[
+x^2+y^2=r^2
+\]
+Where:
+- \(x\) and \(y\) are the coordinates of a point on the circle.
+- \(r\) is the radius of the circle.
+The main concept of the Midpoint Circle Algorithm is to calculate the pixel positions along the boundary of a circle using a decision parameter. Instead of calculating every point of the circle, it calculates the points in only one octant (first 45 degrees) and uses the symmetry property of the circle to obtain the remaining points.
+
+A circle has eight-way symmetry, which means that for every point \((x,y)\), seven other symmetrical points can be obtained. These points are:
+\[
+(x,y),(-x,y),(x,-y),(-x,-y)
+\]
+\[
+(y,x),(-y,x),(y,-x),(-y,-x)
+\]
+This property reduces the number of calculations and makes the algorithm faster and more efficient.
+
+The algorithm starts by considering the first point on the circumference of the circle as \((0,r)\), where the centre is initially assumed to be at the origin. It then calculates the initial decision parameter using:
+\[
+P_0=1-r
+\]
+At every step, the algorithm selects the next pixel from two possible positions. These positions are the East pixel \((x+1,y)\) and the South-East pixel \((x+1,y-1)\). The decision parameter determines which pixel is closer to the actual circle boundary.
+
+If the decision parameter is less than zero, the East pixel is selected, and the decision parameter is updated as:
+\[
+P_{k+1}=P_k+2x+3
+\]
+If the decision parameter is greater than or equal to zero, the South-East pixel is selected, and the decision parameter is updated as:
+\[
+P_{k+1}=P_k+2(x-y)+5
+\]
+In this case, the value of \(y\) is also decreased by one. After each iteration, the value of \(x\) is increased by one.
+
+The calculated points are then shifted according to the actual centre of the circle \((x_c,y_c)\). This is done by adding the centre coordinates to the calculated pixel positions. The algorithm continues until the value of \(x\) becomes greater than \(y\).
+
+The Midpoint Circle Generation Algorithm is widely used in computer graphics because it requires only simple integer arithmetic operations such as addition, subtraction and comparison. It does not require complex mathematical calculations like square roots or trigonometric functions. Therefore, it is computationally efficient and suitable for drawing circles on raster graphics displays.
+Advantages of Midpoint Circle Generation Algorithm
+1. It is simple and easy to implement.
+2. It uses integer arithmetic, which makes the algorithm fast.
+3. It reduces calculations by using the eight-way symmetry property of a circle.
+4. It produces accurate and smooth circle representations.
+5. It does not require floating-point calculations.
+6. It is suitable for raster graphics systems and computer display devices.
+Conclusion
+The Midpoint Circle Generation Algorithm is an efficient method for drawing circles in computer graphics. By using a decision parameter and the eight-way symmetry property, it calculates the required pixel positions with fewer computations. It is therefore widely used in raster-based graphics systems for generating circles efficiently.
